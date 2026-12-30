@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="HandVista is a 9.3-million-image dataset for monocular 3D hand pose estimation, built with geometry-preserving rendering and image generation.">
+  <meta name="theme-color" content="#faf9f6">
+  <meta property="og:title" content="HandVista: Scaling and Diversifying 3D Hand Pose Data">
+  <meta property="og:description" content="9.3 million synthetic images with diverse viewpoints and accurate 3D hand annotations.">
+  <meta property="og:image" content="https://thundervvv.github.io/HandVista/assets/overview.webp">
+  <meta property="og:url" content="https://thundervvv.github.io/HandVista/">
+  <title>HandVista: Scaling and Diversifying 3D Hand Pose Data</title>
+  <link rel="canonical" href="https://thundervvv.github.io/HandVista/">
+  <link rel="icon" href="assets/handvista.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar" id="top">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">
+        <img src="assets/handvista.svg" width="24" height="24" alt="">
+        HandVista
+      </a>
+      <nav aria-label="Page sections">
+        <a href="#dataset">Dataset</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-labelledby="paper-title">
+      <p class="eyebrow">Monocular 3D hand pose estimation</p>
+      <h1 id="paper-title"><span>HandVista:</span> Scaling and Diversifying 3D Hand Pose Data through Rendering-Conditioned Image Generation</h1>
+      <ul class="authors" aria-label="Authors">
+        <li>Jinglei Zhang<sup>1</sup></li>
+        <li>Bingde Liu<sup>1</sup></li>
+        <li>Yang Zhou<sup>2</sup></li>
+        <li>Kaijing Ma<sup>2</sup></li>
+        <li>Dingning Liu<sup>2</sup></li>
+        <li>Ronghao Dang</li>
+        <li>Chao Ma<sup>1,†</sup></li>
+      </ul>
+      <ul class="affiliations" aria-label="Affiliations">
+        <li><sup>1</sup> Shanghai Jiao Tong University</li>
+        <li><sup>2</sup> Fudan University</li>
+      </ul>
+      <p class="availability">† Corresponding author</p>
+      <div class="resources" aria-label="Project resources" role="group">
+        <a href="https://arxiv.org/abs/2612.46295">arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.46295">PDF</a>
+        <a href="https://github.com/ThunderVVV/HandVista">Code</a>
+        <a href="https://modelscope.cn/datasets/ThunderVVV/HandVista">Dataset</a>
+        <a href="https://modelscope.cn/models/ThunderVVV/WiLoR-Plus-HandVista">Model</a>
+      </div>
+    </section>
+
+    <figure class="figure overview">
+      <img src="assets/overview.webp" width="2400" height="941" alt="HandVista image samples alongside charts comparing dataset size, background count, and source pose count.">
+      <figcaption>HandVista varies where hands appear in the image, how they interact with objects, and how the scene is viewed.</figcaption>
+    </figure>
+
+    <section class="section dataset" id="dataset" aria-labelledby="dataset-heading">
+      <div>
+        <p class="eyebrow">01 / Dataset</p>
+        <h2 id="dataset-heading">Beyond centered hands</h2>
+        <p>Conventional synthetic datasets often place hands in the image center and vary the scene only modestly. HandVista spans isolated hands, hand–object interactions, third-person views, and egocentric scenes, with diversity in pose, background, hand position, camera settings, and body context.</p>
+      </div>
+      <aside class="scale" aria-label="Dataset scale and annotations">
+        <strong>9.3M</strong>
+        <span>synthetic training images</span>
+        <p>MANO parameters, 3D keypoints, meshes, and camera annotations</p>
+      </aside>
+    </section>
+
+    <section class="section" id="method" aria-labelledby="method-heading">
+      <p class="eyebrow">02 / Method</p>
+      <h2 id="method-heading">Render the geometry, generate the appearance</h2>
+      <p>We render textured hand meshes under varied virtual cameras and use full-body rendering for a subset of scenes to capture realistic self-occlusion. Structured prompts guide an image generator to vary appearance while retaining the rendered hand geometry. A geometry-consistency check filters out images that depart from their rendered annotations.</p>
+      <figure class="figure">
+        <img src="assets/pipeline.webp" width="2400" height="905" alt="The synthesis pipeline runs from pose sources through geometry-controlled rendering, prompted image generation, and geometry quality control." loading="lazy" decoding="async">
+        <figcaption>Rendered control images provide the geometric reference for both image generation and quality control.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section" id="results" aria-labelledby="results-heading">
+      <p class="eyebrow">03 / Results</p>
+      <h2 id="results-heading">More diverse data, better 3D pose estimation</h2>
+      <p>We adapt WiLoR to use camera-conditioned inputs and full-image perspective projection with the actual camera intrinsics. In our experiments, performance improves as HandVista grows, with the full dataset yielding state-of-the-art results on FreiHAND and HO-3D v2.</p>
+
+      <div class="benchmarks" role="group" aria-label="Benchmark PA-MPJPE, lower is better">
+        <dl>
+          <dt>FreiHAND</dt>
+          <dd><strong>5.36</strong> mm PA-MPJPE</dd>
+        </dl>
+        <dl>
+          <dt>HO-3D v2</dt>
+          <dd><strong>7.27</strong> mm PA-MPJPE</dd>
+        </dl>
+      </div>
+
+      <figure class="figure">
+        <img src="assets/ho3d.webp" width="2200" height="1403" alt="Mesh overlays compare WiLoR, AnyHand-trained WiLoR, and HandVista-trained WiLoR on HO-3D hand–object scenes." loading="lazy" decoding="async">
+        <figcaption>Qualitative comparison on the HO-3D test set.</figcaption>
+      </figure>
+    </section>
+  </main>
+
+  <footer class="container footer">HandVista · Shanghai Jiao Tong University &amp; Fudan University</footer>
+</body>
+</html>
